@@ -309,11 +309,31 @@ In my report:
 Four markers with clock_gettime (CPU time and wall time): start of main(), loop start,
 loop end, after printing. Each section's time is the difference between two markers.
 
-### 10.5 Measured serial fraction
-(fill in from my --mode amdahl output)
+### 10.5 Measured serial fraction (trial run; final values from Phase 11)
+| Section | CPU time (s) |
+|---|---|
+| Serial: start → loop start | 0.000004330 |
+| Parallelizable: Monte Carlo loop | 0.859633154 |
+| Serial: loop end → result printed | 0.000068635 |
+| Total | 0.859706119 |
 
-### 10.6 Theoretical speedup S(N)
-(fill in from my --mode amdahl output)
+Serial time ≈ 73 µs out of 0.86 s.
+f = 0.000072965 / 0.859706119 = **8.487 × 10⁻⁵** (0.0085 %), so **P = 0.999915**.
+The serial part is tiny because the problem is embarrassingly parallel: almost all the
+time is the loop, and the loop can be split among workers.
+
+### 10.6 Theoretical speedup S(N) = 1 / ((1 − P) + P/N)
+| N | S(N) |
+|---|---|
+| 2 | 1.9998 |
+| 4 | 3.9990 |
+| 8 | 7.9953 |
+| 16 | 15.9797 |
+| ∞ | 1/f ≈ 11,783 |
+
+Theory says the speedup is almost equal to N. My measured speedup with N = 4 was 3.69,
+lower than 4.00. The gap is not caused by the serial part (it is almost zero), but by
+costs Amdahl's Law does not model (see 10.8).
 
 ### 10.7 Why not use the measured speedup to get the serial fraction?
 It is circular reasoning. If f is computed from the measured speedup, Amdahl's Law will
