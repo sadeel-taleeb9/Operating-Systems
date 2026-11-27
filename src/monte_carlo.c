@@ -15,17 +15,14 @@
  */
 uint64_t count_inside(uint64_t n, unsigned int *seed)
 {
-    /* TODO (Task 5.3):
-     *   1. Make a LOCAL counter (which integer type? why?).
-     *   2. Loop n times:
-     *        - make a random x in [0, 1] and a random y in [0, 1]
-     *          (which random function is safe when many threads call it?
-     *           hint: it takes the seed pointer)
-     *        - if the point is inside the quarter circle, add 1 to the counter
-     *          (can you do the check without sqrt()?)
-     *   3. Return the counter.
-     */
-    (void)n;
-    (void)seed;
-    return 0;
+    uint64_t inside = 0;   /* local counter: no shared variable inside the loop */
+
+    for (uint64_t i = 0; i < n; i++) {
+        double x = (double)rand_r(seed) / RAND_MAX;   /* random x in [0, 1] */
+        double y = (double)rand_r(seed) / RAND_MAX;   /* random y in [0, 1] */
+
+        if (x * x + y * y <= 1.0)   /* inside the quarter circle? (no sqrt needed) */
+            inside++;
+    }
+    return inside;
 }

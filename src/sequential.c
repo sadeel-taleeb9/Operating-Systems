@@ -7,20 +7,20 @@
 
 int run_sequential(uint64_t total, run_result_t *out)
 {
-    /* TODO (Task 5.4):
-     *   1. Start the timer (now_wall()).
-     *   2. Make a seed for worker 0 (make_seed).
-     *   3. Count all `total` points in ONE call/loop (count_inside).
-     *   4. Stop the timer.
-     *   5. Fill every field of *out:
-     *        mode = "Sequential", workers = 1, total, inside,
-     *        pi (estimate_pi), wall_time.
-     *   6. Return 0.
-     */
-    (void)total;
-    (void)out;
-    fprintf(stderr, "TODO: run_sequential() is not implemented yet\n");
-    return -1;
+    double t0 = now_wall();                 /* start timer */
+
+    unsigned int seed = make_seed(0);
+    uint64_t inside = count_inside(total, &seed);   /* all 10^8 points, one loop */
+
+    double t1 = now_wall();                 /* stop timer */
+
+    out->mode      = "Sequential";
+    out->workers   = 1;
+    out->total     = total;
+    out->inside    = inside;
+    out->pi        = estimate_pi(inside, total);
+    out->wall_time = t1 - t0;
+    return 0;
 }
 
 /*
