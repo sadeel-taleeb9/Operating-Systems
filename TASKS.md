@@ -190,12 +190,12 @@ File: `src/utils.c` → `make_seed()`
 
 ## Phase 9 — Timing and Speedup
 
-- [ ] **9.1** ✍️ What is the difference between wall-clock time and CPU time?
-- [ ] **9.2** ✍️ Why is `time()` not good enough here? What is the alternative?
-- [ ] **9.3** Measure the time of each of the three approaches.
+- [x] **9.1** ✍️ What is the difference between wall-clock time and CPU time?
+- [x] **9.2** ✍️ Why is `time()` not good enough here? What is the alternative?
+- [x] **9.3** Measure the time of each of the three approaches.
   - ✍️ Should the measured time include creating the processes and threads? Defend your choice.
-- [ ] **9.4** Compute `Speedup = T_sequential / T_parallel` (`PDF` Phase 4).
-- [ ] **9.5** Repeat each experiment several times and take the median.
+- [x] **9.4** Compute `Speedup = T_sequential / T_parallel` (`PDF` Phase 4).
+- [x] **9.5** Repeat each experiment several times and take the median.
   - ✍️ Why is the median better than the average here?
 
 ---

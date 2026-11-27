@@ -260,3 +260,30 @@ and almost the same time, but different ids, so they get different seeds.
 
 ### 8.5 Reproducibility
 Running twice with the same `--seed` gives the identical `inside` value.
+## Phase 9 — Timing and Speedup
+
+### 9.1 Wall-clock time vs CPU time
+- **Wall-clock time:** the real time that passes, like a stopwatch. It includes waiting.
+- **CPU time:** the time the CPU spent executing the program, summed over all cores.
+- Test: `time ./pi_estimator --mode thread --workers 8` printed a `user` (CPU) time several
+  times larger than `real` (wall), because 8 threads ran at the same moment.
+- Speedup uses **wall-clock time**, because the goal is to finish sooner. Parallelism does not
+  reduce the total CPU work (it usually adds a little).
+
+### 9.2 Why not time()? What instead?
+`time()` counts whole seconds only. The runs take 0.1 to 0.6 s, so it would show 0 or 1.
+I use `clock_gettime(CLOCK_MONOTONIC)`: nanosecond resolution, and it never jumps if the
+system clock is changed. (`clock()` is also wrong here: it measures CPU time, summed over threads.)
+
+### 9.3 Should the time include creating processes/threads?
+Yes. fork(), pipe(), pthread_create(), waitpid() and pthread_join() are a real cost of each
+parallel approach; the user waits for them too. Leaving them out would overstate the speedup.
+The timer starts before the first worker is created and stops after the last one is collected.
+
+### 9.4 Speedup
+Speedup S = T_sequential / T_parallel. Computed automatically in benchmark.c.
+
+### 9.5 Why the median of several runs?
+Each run is disturbed differently by other programs, the OS, and CPU frequency changes.
+One slow run pulls the **average** up, but the **median** ignores such outliers, so it is
+a more stable value to compare.
