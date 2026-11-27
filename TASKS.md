@@ -46,14 +46,13 @@
 ---
 
 ## Phase 1 — Understand the problem (Monte Carlo)
-
-- [ ] **1.1** Read the *Background* section of the `PDF`.
-- [ ] **1.2** Draw on paper: the square, the quarter circle, and some points inside and outside it.
+- [x] **1.2** Draw on paper: the square, the quarter circle, and some points inside and outside it.
 - [ ] **1.3** Derive `π ≈ 4 × inside / total` yourself from the ratio of the two areas.
 - [ ] **1.4** ✍️ **Question:** 1000 points, 790 inside. What is the estimate of π?
 - [ ] **1.5** ✍️ **Question:** Why check `x² + y² ≤ 1` instead of `sqrt(x² + y²) ≤ 1`?
 - [ ] **1.6** ✍️ **Question:** Why 10⁸ points? Give one reason about accuracy and one about time measurement.
 - [ ] **1.7** ✍️ **Question:** What does *embarrassingly parallel* mean? Why is our problem one?
+The project needs at least 4 cores because speedup only comes from parallelism: workers running at the same moment on different cores. On a 2-core machine, at most 2 workers can run at once. With N = 4, 8 or 16, the extra workers only take turns on the same 2 cores (concurrency, slide 4.11), and switching between them adds context-switch overhead (slide 3.17). So the speedup would stop at about 2 and could even drop slightly as N grows. With 4 or more cores, we can actually observe how speedup changes as N increases.
 
 ---
 
