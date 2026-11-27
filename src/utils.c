@@ -41,23 +41,36 @@ void set_fixed_seed(uint64_t base)
     fixed_seed_base = base;
 }
 
+/* "splitmix64" finalizer: scrambles the bits so that close inputs
+ * (e.g. worker 1 and worker 2) give completely different seeds. */
+static uint64_t mix64(uint64_t x)
+{
+    x ^= x >> 30; x *= 0xBF58476D1CE4E5B9ULL;
+    x ^= x >> 27; x *= 0x94D049BB133111EBULL;
+    x ^= x >> 31;
+    return x;
+}
+
 unsigned int make_seed(unsigned int worker_id)
 {
-    /* TODO (Phase 8):
-     *   - If use_fixed_seed is set: start from fixed_seed_base
-     *     (so the same --seed always gives the same result).
-     *   - Otherwise: start from the current time (seconds AND nanoseconds,
-     *     clock_gettime(CLOCK_REALTIME, ...)) combined with getpid().
-     *   - ALWAYS combine worker_id too. Threads share one pid, so this is
-     *     what keeps their seeds different.
-     *   - Optional: scramble the bits (e.g. a "splitmix64" finalizer) so
-     *     that worker 1 and worker 2 get very different seeds.
-     *   - Return the result as an unsigned int.
-     */
-    (void)worker_id;
-    (void)use_fixed_seed;
-    (void)fixed_seed_base;
-    return 0;
+    uint64_t x;
+
+    if (use_fixed_seed) {
+        x = fixed_seed_base;          /* --seed given: reproducible results */
+    } else {
+        /* Time + process id, as the PDF suggests. */
+        struct timespec ts;
+        clock_gettime(CLOCK_REALTIME, &ts);
+        x = (uint64_t)ts.tv_sec * 1000000007ULL ^ (uint64_t)ts.tv_nsec;
+        x ^= (uint64_t)getpid() << 20;
+    }
+
+    /* Worker id is always mixed in. Threads share one pid, so this is
+     * what keeps their seeds different from each other. */
+    x ^= ((uint64_t)worker_id + 1) * 0x9E3779B97F4A7C15ULL;
+    x = mix64(x);
+
+    return (unsigned int)(x ^ (x >> 32));
 }
 
 /* ------------------------------------------------------------------ */
