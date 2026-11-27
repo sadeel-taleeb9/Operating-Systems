@@ -27,84 +27,84 @@
 
 ## Phase 0 — Environment setup
 
-- [ ] **0.1** Choose a Linux environment: native Ubuntu, a VM, or WSL2.
+- [x] **0.1** Choose a Linux environment: native Ubuntu, a VM, or WSL2.
   - If you use a VM: give it **at least 4 cores** (`PDF`).
-- [ ] **0.2** Run `nproc`, `lscpu` and `free -h`, and record:
+- [x] **0.2** Run `nproc`, `lscpu` and `free -h`, and record:
   - number of physical cores
   - threads per core
   - CPU speed
   - memory
-- [ ] **0.3** Install the tools: `sudo apt install build-essential git valgrind`
-- [ ] **0.4** Create a **private** GitHub repository and push the project to it.
-- [ ] **0.5** Open the project in VS Code.
+- [x] **0.3** Install the tools: `sudo apt install build-essential git valgrind`
+- [x] **0.4** Create a **private** GitHub repository and push the project to it.
+- [x] **0.5** Open the project in VS Code.
   - Install the C/C++ extension.
   - If you use WSL, also install the WSL extension.
-- [ ] **0.6** Run `make`, then `make test`.
+- [x] **0.6** Run `make`, then `make test`.
   - In the starter version, the tests **fail** until you finish Phases 5–8. That is expected.
-- [ ] **0.7** ✍️ **Question:** Why does the project require at least 4 cores? What would happen to the results on a 2-core machine?
+- [x] **0.7** ✍️ **Question:** Why does the project require at least 4 cores? What would happen to the results on a 2-core machine?
 
 ---
 
 ## Phase 1 — Understand the problem (Monte Carlo)
 - [x] **1.2** Draw on paper: the square, the quarter circle, and some points inside and outside it.
-- [ ] **1.3** Derive `π ≈ 4 × inside / total` yourself from the ratio of the two areas.
-- [ ] **1.4** ✍️ **Question:** 1000 points, 790 inside. What is the estimate of π?
-- [ ] **1.5** ✍️ **Question:** Why check `x² + y² ≤ 1` instead of `sqrt(x² + y²) ≤ 1`?
-- [ ] **1.6** ✍️ **Question:** Why 10⁸ points? Give one reason about accuracy and one about time measurement.
-- [ ] **1.7** ✍️ **Question:** What does *embarrassingly parallel* mean? Why is our problem one?
+- [x] **1.3** Derive `π ≈ 4 × inside / total` yourself from the ratio of the two areas.
+- [x] **1.4** ✍️ **Question:** 1000 points, 790 inside. What is the estimate of π?
+- [x] **1.5** ✍️ **Question:** Why check `x² + y² ≤ 1` instead of `sqrt(x² + y²) ≤ 1`?
+- [x] **1.6** ✍️ **Question:** Why 10⁸ points? Give one reason about accuracy and one about time measurement.
+- [x] **1.7** ✍️ **Question:** What does *embarrassingly parallel* mean? Why is our problem one?
 The project needs at least 4 cores because speedup only comes from parallelism: workers running at the same moment on different cores. On a 2-core machine, at most 2 workers can run at once. With N = 4, 8 or 16, the extra workers only take turns on the same 2 cores (concurrency, slide 4.11), and switching between them adds context-switch overhead (slide 3.17). So the speedup would stop at about 2 and could even drop slightly as N grows. With 4 or more cores, we can actually observe how speedup changes as N increases.
 
 ---
 
 ## Phase 2 — Chapter 3 concepts (Processes)
 
-- [ ] **2.1** Review `Ch3` slide 3.7 (Memory Layout of a C Program).
+- [x] **2.1** Review `Ch3` slide 3.7 (Memory Layout of a C Program).
   - ✍️ Where does each of these live: a global variable, a local variable, memory from `malloc`?
-- [ ] **2.2** Review the process states (slide 3.9).
+- [x] **2.2** Review the process states (slide 3.9).
   - ✍️ With 16 processes on 4 cores, what state are the extra processes in?
-- [ ] **2.3** Review the PCB and `task_struct`.
+- [x] **2.3** Review the PCB and `task_struct`.
   - ✍️ Why does a child inherit the parent's file descriptors?
-- [ ] **2.4** Review the context switch (slide 3.17).
+- [x] **2.4** Review the context switch (slide 3.17).
   - ✍️ Why does the slide call it *pure overhead*?
   - ✍️ How does it affect speedup when N is larger than the number of cores?
-- [ ] **2.5** Review the `fork()` code (slide 3.23).
+- [x] **2.5** Review the `fork()` code (slide 3.23).
   - ✍️ What does `fork()` return in the parent? In the child? On error?
-- [ ] **2.6** Write a separate small program (not inside the project): a parent forks 3 children, and each child prints its pid.
-- [ ] **2.7** Review process termination (slides 3.26–3.27).
+- [x] **2.6** Write a separate small program (not inside the project): a parent forks 3 children, and each child prints its pid.
+- [x] **2.7** Review process termination (slides 3.26–3.27).
   - ✍️ What is the difference between a zombie and an orphan?
   - ✍️ What does `wait()` return?
-- [ ] **2.8** Review the IPC models (slide 3.30).
+- [x] **2.8** Review the IPC models (slide 3.30).
   - ✍️ Is a pipe shared memory or message passing?
   - ✍️ Why does this model not need a mutex?
-- [ ] **2.9** Review the race condition (slide 3.43).
+- [x] **2.9** Review the race condition (slide 3.43).
   - ✍️ Break `counter++` into its steps, and draw a scenario where an update is lost.
-- [ ] **2.10** Review ordinary pipes (slides 3.51–3.52).
+- [x] **2.10** Review ordinary pipes (slides 3.51–3.52).
   - ✍️ What is `fd[0]` for, and what is `fd[1]` for?
   - ✍️ Why must each side close the end it does not use?
-- [ ] **2.11** Write a separate small program: a child sends a number to its parent through a pipe.
+- [x] **2.11** Write a separate small program: a child sends a number to its parent through a pipe.
 
 ---
 
 ## Phase 3 — Chapter 4 concepts (Threads)
 
-- [ ] **3.1** Review the single-threaded vs multithreaded diagram (slide 4.5).
+- [x] **3.1** Review the single-threaded vs multithreaded diagram (slide 4.5).
   - ✍️ What do threads share? What does each thread have its own copy of?
-- [ ] **3.2** Review slide 4.4.
+- [x] **3.2** Review slide 4.4.
   - ✍️ Why is creating a process heavier than creating a thread?
-- [ ] **3.3** Review the five challenges (slide 4.10).
+- [x] **3.3** Review the five challenges (slide 4.10).
   - ✍️ Apply each one to our project: dividing activities, balance, data splitting, data dependency, testing.
-- [ ] **3.4** Review slide 4.11.
+- [x] **3.4** Review slide 4.11.
   - ✍️ What is the difference between concurrency and parallelism?
   - ✍️ What exactly happens with 16 threads on 4 cores?
-- [ ] **3.5** Review slide 4.13.
+- [x] **3.5** Review slide 4.13.
   - ✍️ Is our project data parallelism or task parallelism? Why?
-- [ ] **3.6** Review the multithreading models (slides 4.19–4.20).
+- [x] **3.6** Review the multithreading models (slides 4.19–4.20).
   - ✍️ Which model does Linux use?
   - ✍️ What would happen to the speedup under Many-to-One?
-- [ ] **3.7** Review the Pthreads code (slides 4.25–4.27).
+- [x] **3.7** Review the Pthreads code (slides 4.25–4.27).
   - ✍️ Explain every line.
   - ✍️ Why is there no race condition on `sum` in the slide?
-- [ ] **3.8** Write a separate small program: 4 threads, each prints its number.
+- [x] **3.8** Write a separate small program: 4 threads, each prints its number.
   - Try passing `&i` to the threads and observe the bug.
 
 ---
