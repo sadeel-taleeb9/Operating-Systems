@@ -1,0 +1,16 @@
+# build output
+build/
+pi_estimator
+*.o
+*.out
+
+# editors / OS
+.vscode/*
+!.vscode/tasks.json
+.idea/
+*.swp
+.DS_Store
+
+# valgrind / core dumps
+vgcore.*
+core
