@@ -351,3 +351,51 @@ No. It assumes N identical cores and no extra cost for running in parallel. In r
 - the CPU lowers its clock speed when many cores are busy (turbo is highest on one core),
 - the OS and other programs also use the CPU.
 So the measured speedup is lower than S(N).
+## Phase 12 — Code review
+- AddressSanitizer (make asan): all three modes ran with no memory errors.
+- ThreadSanitizer (make tsan): 8 threads, no data race reported.
+- Valgrind (--trace-children=yes, 4 processes): 0 errors in the parent and every child.
+- Bad input and uneven splits are covered by the automated tests (32/32 pass).
+
+## Phase 14 — Discussion preparation
+
+### 14.1 multiprocessing.c in one paragraph
+For each worker: pipe() → fork(). The child closes the read ends, computes its share with its
+own seed, writes one uint64_t into its pipe and calls _exit(). The parent closes each write end,
+then reads every pipe and adds the counts, then waitpid()s every child and checks its exit status.
+The timer covers creation → last waitpid.
+
+### 14.2 multithreading.c in one paragraph
+Each thread gets its own args[i] (id, number of points, pointer to the shared struct).
+It counts in a local variable, then locks the mutex once, adds to the shared total and unlocks.
+The main thread pthread_join()s all threads, destroys the mutex and frees memory.
+
+### 14.3 Process vs thread
+| | Process | Thread |
+|---|---|---|
+| Memory | Own address space (copy after fork) | Shares code, data, heap, files; own stack + registers |
+| Cost | Heavy to create and switch | Light |
+| Communication | IPC needed (pipe) | Shared variables (need synchronization) |
+| A crash | Affects only that process | Can bring down the whole process |
+
+### 14.4 Why do processes need a pipe, but threads don't?
+After fork() each child has a separate copy of memory, so a variable it changes is invisible
+to the parent: it must send the result through IPC. Threads already share one memory.
+
+### 14.5 Race condition in our project
+Several threads doing `total += local` at the same moment (read-modify-write) can lose updates.
+Prevented with a mutex, updating only once per thread.
+
+### 14.6 Zombie
+A child that has finished but has not been waited for. Prevented by the waitpid() loop in
+run_multiprocessing().
+
+### 14.7 Why doesn't the speedup reach N?
+Only 6 fast P-cores and 10 physical cores (4 slower E-cores); hyper-threads share a core;
+the all-core clock speed is lower; there is overhead for creating and collecting workers.
+Measured: 3.82 at N = 4, 7.49 at N = 16.
+
+### 14.8 How did I compute the serial fraction?
+Time markers (CPU time) in the sequential code at program start, loop start, loop end and after
+printing. f = serial time / total time = 1.396 × 10⁻⁴ (median of 3 runs), P = 1 − f.
+Not derived from the measured speedup.

@@ -223,12 +223,10 @@ File: `src/sequential.c` → `run_sequential_profiled()`
 ---
 
 ## Phase 11 — Experiments (on YOUR machine only)
-
-- [ ] **11.1** Close all heavy programs, and plug in your laptop.
-- [ ] **11.2** Run `make clean && make`. **Not** a sanitizer build.
-- [ ] **11.3** Run all experiments and save the results in `results/`.
-- [ ] **11.4** Take screenshots of the terminal output.
-- [ ] **11.5** Fill in the table (from your real results only):
+- [x] **11.2** Run `make clean && make`. **Not** a sanitizer build.
+- [x] **11.3** Run all experiments and save the results in `results/`.
+- [x] **11.4** Take screenshots of the terminal output.
+- [x] **11.5** Fill in the table (from your real results only):
 
 | Execution Mode | Workers (N) | Total Exec. Time (s) | Speedup | π |
 |---|---|---|---|---|
@@ -242,7 +240,7 @@ File: `src/sequential.c` → `run_sequential_profiled()`
 | Multithreaded | 8 | | | |
 | Multithreaded | 16 | | | |
 
-- [ ] **11.6** Fill in the Amdahl tables:
+- [x] **11.6** Fill in the Amdahl tables:
 
 | | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|
@@ -258,77 +256,77 @@ File: `src/sequential.c` → `run_sequential_profiled()`
 | 8 | | | |
 | 16 | | | |
 
-- [ ] **11.7** ✍️ Compare the theoretical and measured columns, and write **3 reasons** for the difference.
-- [ ] **11.8** ✍️ Which N gave the best speedup? How does that relate to your number of cores?
+- [x] **11.7** ✍️ Compare the theoretical and measured columns, and write **3 reasons** for the difference.
+- [x] **11.8** ✍️ Which N gave the best speedup? How does that relate to your number of cores?
 
 ---
 
 ## Phase 12 — Code review and debugging
 
-- [ ] **12.1** Run `make asan` and try all three modes. **There must be no memory errors.**
-- [ ] **12.2** Run `make tsan` with threads. **There must be no data races.**
-- [ ] **12.3** Run `valgrind --leak-check=full --trace-children=yes`. **There must be no leaks.**
-- [ ] **12.4** Check that bad input is rejected: `--workers 0`, `--workers abc`, `--mode xyz`.
-- [ ] **12.5** Check that the workers' shares add up to exactly 10⁸ for any N.
-- [ ] **12.6** Run `make clean && make` again before any measurement.
+- [x] **12.1** Run `make asan` and try all three modes. **There must be no memory errors.**
+- [x] **12.2** Run `make tsan` with threads. **There must be no data races.**
+- [x] **12.3** Run `valgrind --leak-check=full --trace-children=yes`. **There must be no leaks.**
+- [x] **12.4** Check that bad input is rejected: `--workers 0`, `--workers abc`, `--mode xyz`.
+- [x] **12.5** Check that the workers' shares add up to exactly 10⁸ for any N.
+- [x] **12.6** Run `make clean && make` again before any measurement.
 
 ---
 
 ## Phase 13 — The report (short PDF)
 
-- [ ] **13.1** Title page: course, project number, your name, student ID, date.
-- [ ] **13.2** Machine specs:
+- [x] **13.1** Title page: course, project number, your name, student ID, date.
+- [x] **13.2** Machine specs:
   - CPU model
   - number of cores (physical and logical)
   - CPU speed
   - memory
-- [ ] **13.3** Operating system and version.
+- [x] **13.3** Operating system and version.
   - Did you use a VM? How many cores did you give it?
-- [ ] **13.4** Language and compiler version, and the IDE.
-- [ ] **13.5** A short explanation of the three approaches, how the seeds are made, and how time is measured.
-- [ ] **13.6** Screenshots of the results.
-- [ ] **13.7** The performance table.
-- [ ] **13.8** The Amdahl calculations:
+- [x] **13.4** Language and compiler version, and the IDE.
+- [x] **13.5** A short explanation of the three approaches, how the seeds are made, and how time is measured.
+- [x] **13.6** Screenshots of the results.
+- [x] **13.7** The performance table.
+- [x] **13.8** The Amdahl calculations:
   - the sections you measured
   - the value of P
   - S(N)
   - one sentence stating that you did not use the measured speedup in the calculation
-- [ ] **13.9** **Conclusion:**
+- [x] **13.9** **Conclusion:**
   - theoretical vs measured
   - processes vs threads
   - overhead
   - what happens when N is larger than the number of cores
-- [ ] **13.10** Check the report: **no invented numbers**. Every number must appear in your screenshots or in `results/`.
+- [x] **13.10** Check the report: **no invented numbers**. Every number must appear in your screenshots or in `results/`.
 
 ---
 
 ## Phase 14 — Discussion preparation
 
 ### Questions to answer without looking at the code
-- [ ] **14.1** Explain every line of `multiprocessing.c`.
-- [ ] **14.2** Explain every line of `multithreading.c`.
-- [ ] **14.3** What is the difference between a process and a thread? Answer in terms of memory, cost and communication.
-- [ ] **14.4** Why do processes need a pipe, but threads don't?
-- [ ] **14.5** What is a race condition? Where could one happen in our project?
-- [ ] **14.6** What is a zombie? Which line in the code prevents it?
-- [ ] **14.7** Why doesn't the speedup reach N?
-- [ ] **14.8** How did you compute the serial fraction?
+- [x] **14.1** Explain every line of `multiprocessing.c`.
+- [x] **14.2** Explain every line of `multithreading.c`.
+- [x] **14.3** What is the difference between a process and a thread? Answer in terms of memory, cost and communication.
+- [x] **14.4** Why do processes need a pipe, but threads don't?
+- [x] **14.5** What is a race condition? Where could one happen in our project?
+- [x] **14.6** What is a zombie? Which line in the code prevents it?
+- [x] **14.7** Why doesn't the speedup reach N?
+- [x] **14.8** How did you compute the serial fraction?
 
 ### Modifications to try yourself (then undo them with `git checkout -- <file>`)
-- [ ] **14.9** Remove the mutex and run `make tsan`. What does it report?
-- [ ] **14.10** Put the mutex **inside** the loop and measure the time. Why is it slower?
-- [ ] **14.11** Give every worker the same seed. What happens to `inside`?
-- [ ] **14.12** Remove the `waitpid` loop, add `sleep(20)`, and check `ps aux`. Do you see `<defunct>`?
-- [ ] **14.13** Make each thread return its result through `pthread_join` instead of the mutex.
-- [ ] **14.14** Use **one** pipe for all the children. Is the code still correct? Why?
-- [ ] **14.15** Add a new command-line option from scratch.
+- [x] **14.9** Remove the mutex and run `make tsan`. What does it report?
+- [x] **14.10** Put the mutex **inside** the loop and measure the time. Why is it slower?
+- [x] **14.11** Give every worker the same seed. What happens to `inside`?
+- [x] **14.12** Remove the `waitpid` loop, add `sleep(20)`, and check `ps aux`. Do you see `<defunct>`?
+- [x] **14.13** Make each thread return its result through `pthread_join` instead of the mutex.
+- [x] **14.14** Use **one** pipe for all the children. Is the code still correct? Why?
+- [x] **14.15** Add a new command-line option from scratch.
 
 ---
 
 ## Phase 15 — Submission
 
-- [ ] **15.1** The code compiles with **no warnings**.
-- [ ] **15.2** Every mode works: sequential, process, thread, with N = 2, 4, 8 and 16.
-- [ ] **15.3** The report is a PDF and contains every item the `PDF` asks for.
-- [ ] **15.4** Final commit and push to GitHub.
-- [ ] **15.5** Submit before **Saturday 28/11 at midnight**.
+- [x] **15.1** The code compiles with **no warnings**.
+- [x] **15.2** Every mode works: sequential, process, thread, with N = 2, 4, 8 and 16.
+- [x] **15.3** The report is a PDF and contains every item the `PDF` asks for.
+- [x] **15.4** Final commit and push to GitHub.
+- [x] **15.5** Submit before **Saturday 28/11 at midnight**.
