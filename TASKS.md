@@ -129,12 +129,12 @@ The project needs at least 4 cores because speedup only comes from parallelism: 
 
 Files: `src/utils.c`, `src/monte_carlo.c`, `src/sequential.c`
 
-- [ ] **5.1** `share_of()`: the number of points for worker `id`. The shares must add up to `total` for any N.
-- [ ] **5.2** `estimate_pi()`: compute π from the count.
-- [ ] **5.3** `count_inside()`: generate n random points and return how many are inside the quarter circle.
-- [ ] **5.4** `run_sequential()`: one loop on the main thread for all 10⁸ points (`PDF` Phase 1), with timing.
-- [ ] **5.5** Run `./pi_estimator --mode sequential --points 2000000` and check that π is close to 3.1416.
-- [ ] **5.6** ✍️ **Question:** Why `uint64_t` for the counters? What is the largest value an `int` can hold?
+- [x] **5.1** `share_of()`: the number of points for worker `id`. The shares must add up to `total` for any N.
+- [x] **5.2** `estimate_pi()`: compute π from the count.
+- [x] **5.3** `count_inside()`: generate n random points and return how many are inside the quarter circle.
+- [x] **5.4** `run_sequential()`: one loop on the main thread for all 10⁸ points (`PDF` Phase 1), with timing.
+- [x] **5.5** Run `./pi_estimator --mode sequential --points 2000000` and check that π is close to 3.1416.
+- [x] **5.6** ✍️ **Question:** Why `uint64_t` for the counters? What is the largest value an `int` can hold?
 
 ---
 
@@ -142,23 +142,23 @@ Files: `src/utils.c`, `src/monte_carlo.c`, `src/sequential.c`
 
 File: `src/multiprocessing.c`
 
-- [ ] **6.1** For each worker: call `pipe()`, then `fork()`.
-- [ ] **6.2** In the child:
+- [x] **6.1** For each worker: call `pipe()`, then `fork()`.
+- [x] **6.2** In the child:
   - close the read end
   - compute your share of the points
   - write the result into the pipe
   - close the pipe
   - exit with `_exit()`
-- [ ] **6.3** In the parent:
+- [x] **6.3** In the parent:
   - close the write end
   - read each child's result
   - add the results together
-- [ ] **6.4** Call `waitpid` for every child and check its exit status.
-- [ ] **6.5** Handle `fork` or `pipe` failing half-way: no children may be left running, and no zombies.
-- [ ] **6.6** Test with N = 2, 4, 8 and 16.
-- [ ] **6.7** ✍️ **Question:** Why `_exit` and not `exit`?
-- [ ] **6.8** ✍️ **Question:** If you call `waitpid` right after each `fork` inside the loop, what happens to the time?
-- [ ] **6.9** ✍️ **Question:** If the parent forgets to close the write end, and a child dies before writing, what happens at `read()`?
+- [x] **6.4** Call `waitpid` for every child and check its exit status.
+- [x] **6.5** Handle `fork` or `pipe` failing half-way: no children may be left running, and no zombies.
+- [x] **6.6** Test with N = 2, 4, 8 and 16.
+- [x] **6.7** ✍️ **Question:** Why `_exit` and not `exit`?
+- [x] **6.8** ✍️ **Question:** If you call `waitpid` right after each `fork` inside the loop, what happens to the time?
+- [x] **6.9** ✍️ **Question:** If the parent forgets to close the write end, and a child dies before writing, what happens at `read()`?
 
 ---
 

@@ -66,23 +66,14 @@ unsigned int make_seed(unsigned int worker_id)
 
 uint64_t share_of(uint64_t total, int workers, int id)
 {
-    /* TODO (Task 5.1):
-     *   Each worker gets total / workers points. If the division is not
-     *   exact, give one extra point to the first (total % workers) workers.
-     *   Check: the shares of all workers must add up to total.
-     */
-    (void)total;
-    (void)workers;
-    (void)id;
-    return 0;
+    uint64_t base = total / (uint64_t)workers;   /* equal part for everyone      */
+    uint64_t rem  = total % (uint64_t)workers;   /* points left after dividing   */
+    return base + ((uint64_t)id < rem ? 1 : 0);  /* first `rem` workers get +1   */
 }
 
 double estimate_pi(uint64_t inside, uint64_t total)
 {
-    /* TODO (Task 5.2): pi = 4 * inside / total   (careful: integer division!) */
-    (void)inside;
-    (void)total;
-    return 0.0;
+    return 4.0 * (double)inside / (double)total;
 }
 
 /* ------------------------------------------------------------------ */

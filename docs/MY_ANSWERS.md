@@ -183,3 +183,37 @@ stop timer
 | Child exits with non-zero status | Detected by `WIFEXITED` / `WEXITSTATUS` → failed |
 | `pthread_create()` fails | Join the threads already created, then return -1 |
 | Any failure | Close all pipe ends, destroy the mutex, free memory |
+## Phase 5 — Sequential
+
+### 5.6 Why uint64_t for the counters?
+The largest `int` is 2,147,483,647 (about 2.1 × 10⁹). 10⁸ fits, but `uint64_t` goes up
+to about 1.8 × 10¹⁹. So the program stays correct if the number of points is increased
+(e.g. 10¹⁰), with no risk of integer overflow. Counts are never negative, so an
+unsigned type fits naturally.
+
+### Notes
+- `(double)` in estimate_pi avoids integer division (inside / total would be 0).
+- `rand_r(&seed)` keeps its state in a variable owned by each worker, so it is safe
+  with threads. `rand()` uses one hidden global state shared by all threads.
+  ## Phase 6 — Multiprocessing
+
+### 6.7 Why _exit() and not exit()?
+After fork() the child has a copy of the parent's stdio buffers. exit() flushes them,
+so text could be printed twice, and it runs the parent's atexit handlers.
+_exit() ends the process immediately without doing any of that.
+
+### 6.8 What if waitpid() is called right after each fork()?
+The parent would wait for child 0 to finish before creating child 1, and so on.
+The children would run one after another, not at the same time, so the program would
+become sequential (time ≈ sequential time + overhead, speedup ≤ 1).
+That is why all children are created first, and the parent waits only after that.
+
+### 6.9 If the parent forgets close(fd[1]) and a child dies before writing?
+read() returns 0 (EOF) only when ALL write ends of the pipe are closed. The parent itself
+still holds a write end, so read() never sees EOF and blocks forever: the program hangs.
+Closing the unused write end lets the parent detect the dead child (read returns 0).
+
+### Observation with make_seed() still returning 0
+All children used the same seed, so they generated identical points. `inside` was an exact
+multiple of N, because every child returned the same count. This shows why every worker
+needs a different seed (fixed in Phase 8).
