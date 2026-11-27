@@ -235,3 +235,28 @@ Counting in a local variable and adding once at the end needs only N lock operat
    or its own args struct). The main thread adds the slots **after** `pthread_join`.
    No slot is written by two threads, and join guarantees the writes are finished.
    (Another option is returning the value through `pthread_exit` / `pthread_join`.)
+   ## Phase 8 — Random seeds
+
+### 8.1 Why is rand() not safe with threads?
+rand() keeps its state in one hidden global variable shared by the whole process.
+Threads calling it at the same time race on that state (sequences can repeat or get
+corrupted), and they also slow each other down. rand_r(&seed) keeps the state in a
+variable owned by each worker, so there is no shared state.
+
+### 8.2 What if every worker uses the same seed?
+Every worker generates exactly the same points, so the program counts the same points
+N times. With N = 4 there are really only 25 million different points, not 100 million.
+I saw this: `inside` was an exact multiple of N, and the error was larger than in the
+sequential run (0.00026 vs 0.000057).
+
+### 8.3 How the seeds are made
+seed = mix(time in nanoseconds XOR pid XOR worker_id), as the PDF suggests.
+A bit mixer (splitmix64) makes close inputs give very different seeds.
+With `--seed S`, the time and pid are replaced by S, so results are reproducible.
+
+### 8.4 Threads share one pid. How do their seeds differ?
+The worker id (0, 1, 2, ...) is always mixed into the seed. Threads have the same pid
+and almost the same time, but different ids, so they get different seeds.
+
+### 8.5 Reproducibility
+Running twice with the same `--seed` gives the identical `inside` value.

@@ -179,12 +179,12 @@ File: `src/multithreading.c`
 
 File: `src/utils.c` → `make_seed()`
 
-- [ ] **8.1** ✍️ Why is `rand()` not safe with threads?
-- [ ] **8.2** ✍️ What happens if every worker gets the same seed? How does that affect the accuracy of π?
-- [ ] **8.3** Make a different seed for each worker from time + pid + worker id (`PDF` hint).
-- [ ] **8.4** ✍️ All threads share the same pid. How do you make sure each thread still gets a different seed?
-- [ ] **8.5** Run with a fixed `--seed` and check that the result is identical every time.
-- [ ] **8.6** Run `make test`. All tests must pass now.
+- [x] **8.1** ✍️ Why is `rand()` not safe with threads?
+- [x] **8.2** ✍️ What happens if every worker gets the same seed? How does that affect the accuracy of π?
+- [x] **8.3** Make a different seed for each worker from time + pid + worker id (`PDF` hint).
+- [x] **8.4** ✍️ All threads share the same pid. How do you make sure each thread still gets a different seed?
+- [x] **8.5** Run with a fixed `--seed` and check that the result is identical every time.
+- [x] **8.6** Run `make test`. All tests must pass now.
 
 ---
 
