@@ -287,3 +287,47 @@ Speedup S = T_sequential / T_parallel. Computed automatically in benchmark.c.
 Each run is disturbed differently by other programs, the OS, and CPU frequency changes.
 One slow run pulls the **average** up, but the **median** ignores such outliers, so it is
 a more stable value to compare.
+## Phase 10 — Amdahl's Law
+
+### 10.1 Slide example check
+75% parallel, 25% serial, N = 2:  S = 1 / (0.25 + 0.75/2) = 1 / 0.625 = **1.6** ✓
+
+### 10.2 Symbols
+The slides use S for the serial portion; the project PDF uses S for Speedup.
+In my report:
+- **f** = serial fraction (the slides' S)
+- **P = 1 − f** = parallelizable fraction
+- **S(N)** = theoretical speedup with N workers
+- **Measured speedup** = T_sequential / T_parallel
+
+### 10.3 Serial vs parallelizable sections of the naive code
+- Serial (before): program start → loop start (argument parsing, seed, counter init)
+- Parallelizable: the Monte Carlo loop (independent iterations)
+- Serial (after): loop end → result printed (compute pi, printf)
+
+### 10.4 Time markers
+Four markers with clock_gettime (CPU time and wall time): start of main(), loop start,
+loop end, after printing. Each section's time is the difference between two markers.
+
+### 10.5 Measured serial fraction
+(fill in from my --mode amdahl output)
+
+### 10.6 Theoretical speedup S(N)
+(fill in from my --mode amdahl output)
+
+### 10.7 Why not use the measured speedup to get the serial fraction?
+It is circular reasoning. If f is computed from the measured speedup, Amdahl's Law will
+match the measurement by construction, so it can no longer be used to judge it.
+It would also blame every real overhead (creating workers, pipes, hyper-threading,
+slower E-cores) on the "serial part", even though those costs do not exist in the
+sequential code.
+
+### 10.8 Does Amdahl's Law account for modern multicore systems? (slide 4.14)
+No. It assumes N identical cores and no extra cost for running in parallel. In reality:
+- creating processes/threads and collecting results adds overhead,
+- my CPU is hybrid: 6 fast P-cores (with Hyper-Threading) and 4 slower E-cores,
+- two hyper-threads share one physical core,
+- cores share cache and memory bandwidth,
+- the CPU lowers its clock speed when many cores are busy (turbo is highest on one core),
+- the OS and other programs also use the CPU.
+So the measured speedup is lower than S(N).

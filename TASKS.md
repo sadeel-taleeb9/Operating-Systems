@@ -175,6 +175,8 @@ File: `src/multithreading.c`
 - [x] **7.6** ✍️ **Question:** Why not update the shared variable inside the loop? (`PDF` hint)
 - [x] **7.7** ✍️ **Question:** Give two ways to combine the results safely, without a race condition.
 
+---
+
 ## Phase 8 — Random number generation
 
 File: `src/utils.c` → `make_seed()`
@@ -204,19 +206,19 @@ File: `src/utils.c` → `make_seed()`
 
 File: `src/sequential.c` → `run_sequential_profiled()`
 
-- [ ] **10.1** Review `Ch4` slides 4.14–4.15.
+- [x] **10.1** Review `Ch4` slides 4.14–4.15.
   - Check the slide's example yourself: 75% parallel on 2 cores gives 1.6.
-- [ ] **10.2** ✍️ Watch the symbols:
+- [x] **10.2** ✍️ Watch the symbols:
   - In the slides: **S = serial portion**
   - In the project PDF: **S = Speedup**
   - Decide how you will name them in the report so nobody gets confused.
-- [ ] **10.3** In the sequential code, mark **which part is serial and which is parallelizable**.
-- [ ] **10.4** Put **time markers** around each part (`PDF` note).
-- [ ] **10.5** Compute the serial fraction = serial time ÷ total time, and from it compute P.
-- [ ] **10.6** Compute S(N) for N = 2, 4, 8 and 16, and the upper limit as N → ∞.
-- [ ] **10.7** ❌ **Do NOT** compute the serial fraction by putting the measured speedup into Amdahl's formula.
+- [x] **10.3** In the sequential code, mark **which part is serial and which is parallelizable**.
+- [x] **10.4** Put **time markers** around each part (`PDF` note).
+- [x] **10.5** Compute the serial fraction = serial time ÷ total time, and from it compute P.
+- [x] **10.6** Compute S(N) for N = 2, 4, 8 and 16, and the upper limit as N → ∞.
+- [x] **10.7** ❌ **Do NOT** compute the serial fraction by putting the measured speedup into Amdahl's formula.
   - ✍️ Explain why that is wrong.
-- [ ] **10.8** ✍️ Slide 4.14 asks: *"does the law take into account contemporary multicore systems?"* Answer it.
+- [x] **10.8** ✍️ Slide 4.14 asks: *"does the law take into account contemporary multicore systems?"* Answer it.
 
 ---
 
