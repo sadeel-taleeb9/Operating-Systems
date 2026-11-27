@@ -166,16 +166,14 @@ File: `src/multiprocessing.c`
 
 File: `src/multithreading.c`
 
-- [ ] **7.1** Take N from the command line (`PDF` Phase 3). (Already handled in `main.c`.)
-- [ ] **7.2** Make a struct for the thread arguments, and give **each thread its own copy**.
-- [ ] **7.3** Each thread counts in a **local** variable and adds to the total **once**, at the end, safely (`PDF` hint).
-- [ ] **7.4** Call `pthread_join` for every thread.
+- [x] **7.1** Take N from the command line (`PDF` Phase 3). (Already handled in `main.c`.)
+- [x] **7.2** Make a struct for the thread arguments, and give **each thread its own copy**.
+- [x] **7.3** Each thread counts in a **local** variable and adds to the total **once**, at the end, safely (`PDF` hint).
+- [x] **7.4** Call `pthread_join` for every thread.
   - Destroy the mutex, and free the memory.
-- [ ] **7.5** Test with N = 2, 4, 8 and 16.
-- [ ] **7.6** ✍️ **Question:** Why not update the shared variable inside the loop? (`PDF` hint)
-- [ ] **7.7** ✍️ **Question:** Give two ways to combine the results safely, without a race condition.
-
----
+- [x] **7.5** Test with N = 2, 4, 8 and 16.
+- [x] **7.6** ✍️ **Question:** Why not update the shared variable inside the loop? (`PDF` hint)
+- [x] **7.7** ✍️ **Question:** Give two ways to combine the results safely, without a race condition.
 
 ## Phase 8 — Random number generation
 
