@@ -90,3 +90,96 @@ Final value = 6 instead of 7: one update was lost.
 ### 2.11 Program: practice/pipe_demo.c
 The child (producer) writes a number into fd[1]; the parent (consumer) reads it from fd[0].
 read() blocks until the data arrives (blocking receive, slide 3.50).
+
+## Phase 4 — Design
+
+### 4.1 Flowchart
+
+```mermaid
+flowchart TD
+    A["Start: main()"] --> B["Parse arguments: --mode, --workers, --points"]
+    B --> C{"Valid arguments?"}
+    C -- No --> X["Print error and exit 1"]
+    C -- Yes --> D{"Which mode?"}
+    D -- sequential --> S["run_sequential: one loop on main thread"]
+    D -- process --> P["run_multiprocessing: N children + N pipes"]
+    D -- thread --> T["run_multithreading: N threads + mutex"]
+    D -- benchmark --> B2["Sequential, then processes and threads for N = 2, 4, 8, 16"]
+    D -- amdahl --> AM["Sequential with time markers: serial vs parallelizable"]
+    S --> R["Compute pi = 4 x inside / total"]
+    P --> R
+    T --> R
+    B2 --> R
+    AM --> R
+    R --> O["Print pi, time, speedup"]
+    O --> E["End"]
+```
+
+### 4.2 Pseudocode
+
+**Sequential**
+```
+start timer
+seed = make_seed(0)
+inside = count_inside(TOTAL, seed)
+stop timer
+pi = 4 * inside / TOTAL
+```
+
+**Multiprocessing**
+```
+start timer
+for i = 0 .. N-1:
+    create pipe i
+    fork
+    CHILD:  close read end; seed = make_seed(i)
+            local = count_inside(share_of(i), seed)
+            write local into pipe; close; _exit(0)
+    PARENT: close write end; save pid and read end
+for i = 0 .. N-1:
+    read local from pipe i; total += local; close pipe i
+for i = 0 .. N-1:
+    waitpid(child i); check exit status
+stop timer
+```
+
+**Multithreading**
+```
+start timer
+for i = 0 .. N-1:
+    args[i] = { id = i, points = share_of(i), shared }
+    pthread_create(thread i, args[i])
+THREAD: seed = make_seed(id); local = count_inside(points, seed)
+        lock mutex; shared.total += local; unlock
+for i = 0 .. N-1:
+    pthread_join(thread i)
+stop timer
+```
+
+### 4.3 Work split
+- Every worker gets `TOTAL / N` points.
+- The remainder `TOTAL % N` is given one point at a time to the first workers.
+- Example: N = 3 → 33,333,334 + 33,333,333 + 33,333,333 = 100,000,000.
+- For N = 2, 4, 8, 16 the division is exact (10⁸ is divisible by 16), so all shares are equal.
+
+### 4.4 Where the timer starts and stops
+- **Sequential:** just before the loop → just after it.
+- **Processes:** before the first `pipe()`/`fork()` → after the last `waitpid()`.
+- **Threads:** before the first `pthread_create()` → after the last `pthread_join()`.
+- Creating and waiting for workers **is included** on purpose. It is a real cost of
+  parallelism, so the comparison with the sequential version is fair.
+- I use `clock_gettime(CLOCK_MONOTONIC)` (nanosecond resolution) instead of `time()`
+  (whole seconds only).
+
+### 4.5 Errors and how they are handled
+
+| Error | Handling |
+|---|---|
+| Bad argument (`--workers 0`, `abc`, unknown mode) | Print error, exit with code 1 |
+| `malloc` / `calloc` fails | Print error, free what was allocated, return -1 |
+| `pipe()` fails | Stop creating workers, kill the children already created, wait for them |
+| `fork()` fails | Same as above, so no orphan or zombie children are left |
+| `read()` gets fewer bytes (child died) | Mark the run as failed |
+| Child exits with non-zero status | Detected by `WIFEXITED` / `WEXITSTATUS` → failed |
+| `pthread_create()` fails | Join the threads already created, then return -1 |
+| Any failure | Close all pipe ends, destroy the mutex, free memory |

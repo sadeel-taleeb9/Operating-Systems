@@ -111,17 +111,17 @@ The project needs at least 4 cores because speedup only comes from parallelism: 
 
 ## Phase 4 — Design before coding
 
-- [ ] **4.1** Draw a flowchart of the whole program:
+- [x] **4.1** Draw a flowchart of the whole program:
   - parse the arguments
   - choose the mode
   - run it
   - print the results
-- [ ] **4.2** ✍️ Write pseudocode for each of the three approaches.
-- [ ] **4.3** ✍️ Design the work split:
+- [x] **4.2** ✍️ Write pseudocode for each of the three approaches.
+- [x] **4.3** ✍️ Design the work split:
   - How do you divide 10⁸ points among N workers?
   - What do you do if the division is not exact (e.g. N = 3)?
-- [ ] **4.4** ✍️ Decide where each approach's timer starts and stops, so the comparison is fair.
-- [ ] **4.5** ✍️ List every error that can happen (fork, pipe, pthread_create...) and how you will handle each one.
+- [x] **4.4** ✍️ Decide where each approach's timer starts and stops, so the comparison is fair.
+- [x] **4.5** ✍️ List every error that can happen (fork, pipe, pthread_create...) and how you will handle each one.
 
 ---
 
