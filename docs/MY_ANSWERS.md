@@ -217,3 +217,21 @@ Closing the unused write end lets the parent detect the dead child (read returns
 All children used the same seed, so they generated identical points. `inside` was an exact
 multiple of N, because every child returned the same count. This shows why every worker
 needs a different seed (fixed in Phase 8).
+## Phase 7 — Multithreading
+
+### 7.6 Why not update the shared variable inside the loop?
+1. **Correctness:** `total++` from many threads at once is a race condition
+   (read-modify-write, slide 3.43). Updates would be lost.
+2. **Speed:** protecting it with a mutex inside the loop means up to 10⁸ lock/unlock
+   operations. The threads would spend their time waiting for each other, so the program
+   could be slower than the sequential one. Updating a cache line shared by all cores also
+   makes it bounce between cores.
+Counting in a local variable and adding once at the end needs only N lock operations.
+
+### 7.7 Two ways to combine the results safely
+1. **Mutex (used in my code):** each thread locks, adds its local count to the shared
+   total once, and unlocks.
+2. **Result per thread, no mutex:** each thread writes only its own slot (e.g. `results[id]`,
+   or its own args struct). The main thread adds the slots **after** `pthread_join`.
+   No slot is written by two threads, and join guarantees the writes are finished.
+   (Another option is returning the value through `pthread_exit` / `pthread_join`.)
