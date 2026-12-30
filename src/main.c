@@ -3,7 +3,7 @@
  *
  * ENCS3390 Operating Systems - Project 1 (Fall 2026/2027)
  *
- * Examples:
+ * Examples
  *   ./pi_estimator                                  (full benchmark table)
  *   ./pi_estimator --mode sequential
  *   ./pi_estimator --mode process --workers 4
