@@ -1,0 +1,26 @@
+Benchmark: 100000000 points, 5 run(s) per configuration (median time), 16 logical CPUs online
+
+Sequential      N=1   inside=78541135   pi=3.14164540  |error|=0.00005275  time=0.537129 s
+Multiprocessed  N=2   inside=78539349   pi=3.14157396  |error|=0.00001869  time=0.269450 s  speedup=1.993
+Multiprocessed  N=4   inside=78544424   pi=3.14177696  |error|=0.00018431  time=0.141340 s  speedup=3.800
+Multiprocessed  N=8   inside=78539143   pi=3.14156572  |error|=0.00002693  time=0.091501 s  speedup=5.870
+Multiprocessed  N=16  inside=78541593   pi=3.14166372  |error|=0.00007107  time=0.075926 s  speedup=7.074
+Multithreaded   N=2   inside=78537326   pi=3.14149304  |error|=0.00009961  time=0.269462 s  speedup=1.993
+Multithreaded   N=4   inside=78538862   pi=3.14155448  |error|=0.00003817  time=0.140902 s  speedup=3.812
+Multithreaded   N=8   inside=78540503   pi=3.14162012  |error|=0.00002747  time=0.092041 s  speedup=5.836
+Multithreaded   N=16  inside=78542646   pi=3.14170584  |error|=0.00011319  time=0.070948 s  speedup=7.571
+
+================ Performance Summary Table ================
+Execution Mode   Workers (N)  Total Exec. Time (s)   Speedup (S)     
+-----------------------------------------------------------
+Sequential       1            0.537129               1.0 (Baseline)  
+Multiprocessed   2            0.269450               1.993           
+Multiprocessed   4            0.141340               3.800           
+Multiprocessed   8            0.091501               5.870           
+Multiprocessed   16           0.075926               7.074           
+Multithreaded    2            0.269462               1.993           
+Multithreaded    4            0.140902               3.812           
+Multithreaded    8            0.092041               5.836           
+Multithreaded    16           0.070948               7.571           
+===========================================================
+CSV saved to results/benchmark_20261201_100346.csv

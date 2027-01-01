@@ -41,3 +41,6 @@ $BIN --mode benchmark --repeat "$REPEAT" --csv "$OUT/benchmark_$STAMP.csv" \
 echo
 echo "Done. Files saved in $OUT/ :"
 ls -1 "$OUT" | grep "$STAMP"
+# make clean && make
+# ./scripts/run_experiments.sh 5
+# make test

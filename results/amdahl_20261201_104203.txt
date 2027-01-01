@@ -1,0 +1,72 @@
+######## Amdahl run 1 ########
+Sequential result: inside = 78541082 / 100000000, pi = 3.14164328
+
+================ Amdahl's Law: measured sections ================
+Section of the naive sequential code       CPU time (s)    Wall time (s)
+Serial: start -> loop start                 0.000001955      0.000003546
+Parallelizable: Monte Carlo loop            0.547743977      0.547779795
+Serial: loop end -> result printed          0.000060064      0.000061041
+Total                                       0.547805996      0.547844382
+-----------------------------------------------------------------
+Serial fraction (1-P) from CPU time  = 1.132e-04  (0.011321 %)
+Serial fraction (1-P) from wall time = 1.179e-04  (0.011789 %)
+Parallelizable fraction P (CPU time) = 0.999886787
+
+Theoretical speedup limit  S(N) = 1 / ((1 - P) + P / N)
+N      S(N) Amdahl          S(min(N, CPUs)) [extra, see README]
+2      1.9998               1.9998  (N limited to 2)
+4      3.9986               3.9986  (N limited to 4)
+8      7.9937               7.9937  (N limited to 8)
+16     15.9729              15.9729  (N limited to 16)
+Upper bound as N -> infinity: 1 / (1 - P) = 8832.9
+=================================================================
+Note: the startup before main() (loading the program) is not measured.
+
+######## Amdahl run 2 ########
+Sequential result: inside = 78541807 / 100000000, pi = 3.14167228
+
+================ Amdahl's Law: measured sections ================
+Section of the naive sequential code       CPU time (s)    Wall time (s)
+Serial: start -> loop start                 0.000001939      0.000002483
+Parallelizable: Monte Carlo loop            0.688947370      0.689022459
+Serial: loop end -> result printed          0.000068745      0.000070429
+Total                                       0.689018054      0.689095371
+-----------------------------------------------------------------
+Serial fraction (1-P) from CPU time  = 1.026e-04  (0.010259 %)
+Serial fraction (1-P) from wall time = 1.058e-04  (0.010581 %)
+Parallelizable fraction P (CPU time) = 0.999897413
+
+Theoretical speedup limit  S(N) = 1 / ((1 - P) + P / N)
+N      S(N) Amdahl          S(min(N, CPUs)) [extra, see README]
+2      1.9998               1.9998  (N limited to 2)
+4      3.9988               3.9988  (N limited to 4)
+8      7.9943               7.9943  (N limited to 8)
+16     15.9754              15.9754  (N limited to 16)
+Upper bound as N -> infinity: 1 / (1 - P) = 9747.9
+=================================================================
+Note: the startup before main() (loading the program) is not measured.
+
+######## Amdahl run 3 ########
+Sequential result: inside = 78538999 / 100000000, pi = 3.14155996
+
+================ Amdahl's Law: measured sections ================
+Section of the naive sequential code       CPU time (s)    Wall time (s)
+Serial: start -> loop start                 0.000002770      0.000003594
+Parallelizable: Monte Carlo loop            0.559773142      0.559825403
+Serial: loop end -> result printed          0.000094051      0.000095724
+Total                                       0.559869963      0.559924721
+-----------------------------------------------------------------
+Serial fraction (1-P) from CPU time  = 1.729e-04  (0.017293 %)
+Serial fraction (1-P) from wall time = 1.774e-04  (0.017738 %)
+Parallelizable fraction P (CPU time) = 0.999827065
+
+Theoretical speedup limit  S(N) = 1 / ((1 - P) + P / N)
+N      S(N) Amdahl          S(min(N, CPUs)) [extra, see README]
+2      1.9997               1.9997  (N limited to 2)
+4      3.9979               3.9979  (N limited to 4)
+8      7.9903               7.9903  (N limited to 8)
+16     15.9586              15.9586  (N limited to 16)
+Upper bound as N -> infinity: 1 / (1 - P) = 5782.5
+=================================================================
+Note: the startup before main() (loading the program) is not measured.
+
